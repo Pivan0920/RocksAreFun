@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" class="light">
 <head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M10 46 L25 22 L36 37 L43 27 L54 46 Z' fill='%23ffffff' opacity='0.95'/%3E%3Cpath d='M25 22 L30.5 30 L26 32 L22 27 Z' fill='%23d1fae5'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23fde68a'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M10 46 L25 22 L36 37 L43 27 L54 46 Z' fill='%23ffffff' opacity='0.95'/%3E%3C/svg%3E" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HKDSE Geography | Dynamic Earth: The Building of Hong Kong</title>
@@ -3417,6 +3419,179 @@
     clearTimeout(close._t); close._t = setTimeout(close, 6000);
   }, true);
   addEventListener('scroll', close, { passive: true });
+})();
+</script>
+<style>
+  /* ---------- 1. Minimalistic Custom Cursor (desktop/pointer devices only) ---------- */
+  @media (hover: hover) and (pointer: fine) {
+    html.custom-cursor-on, html.custom-cursor-on * { cursor: none !important; }
+    #minCursorDot, #minCursorRing {
+      position: fixed; left: 0; top: 0; pointer-events: none; z-index: 99999;
+      border-radius: 9999px; transform: translate3d(-100px, -100px, 0);
+      will-change: transform, width, height, opacity;
+      transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    #minCursorDot {
+      width: 6px; height: 6px; margin: -3px 0 0 -3px;
+      background: #0f172a;
+    }
+    .dark #minCursorDot { background: #f8fafc; }
+    #minCursorRing {
+      width: 28px; height: 28px; margin: -14px 0 0 -14px;
+      border: 1.5px solid rgba(15, 23, 42, 0.35);
+      transition: width 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+                  height 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+                  margin 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+                  border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .dark #minCursorRing { border-color: rgba(248, 250, 252, 0.45); }
+    html.cursor-hover #minCursorRing {
+      width: 44px; height: 44px; margin: -22px 0 0 -22px;
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.10);
+    }
+    html.cursor-down #minCursorRing {
+      width: 20px; height: 20px; margin: -10px 0 0 -10px;
+      border-color: #10b981;
+    }
+    html.cursor-hidden #minCursorDot, html.cursor-hidden #minCursorRing { opacity: 0; }
+  }
+  @media (hover: none), (pointer: coarse) {
+    #minCursorDot, #minCursorRing { display: none !important; }
+  }
+
+  /* ---------- 2. Hidden Top Bar Menu Toggle ---------- */
+  header.sticky nav[role="tablist"] {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: max-height 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+                opacity 0.28s ease,
+                transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+                padding-bottom 0.3s ease;
+  }
+  header.sticky.menu-open nav[role="tablist"] {
+    max-height: 220px;
+    opacity: 1;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.75rem !important;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #menuToggleBtn {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.5rem 0.85rem; border-radius: 0.75rem;
+    font-size: 0.875rem; font-weight: 600;
+    background: rgba(241, 245, 249, 0.85);
+    border: 1px solid rgba(203, 213, 225, 0.8);
+    color: #1e293b;
+  }
+  .dark #menuToggleBtn {
+    background: rgba(30, 41, 59, 0.85);
+    border-color: rgba(51, 65, 85, 0.9);
+    color: #f1f5f9;
+  }
+  #menuToggleBtn:hover { background: rgba(226, 232, 240, 0.95); }
+  .dark #menuToggleBtn:hover { background: rgba(51, 65, 85, 0.95); }
+  #menuToggleBtn .burger {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 3.5px; width: 16px; height: 14px;
+  }
+  #menuToggleBtn .burger i {
+    display: block; height: 1.75px; width: 100%; border-radius: 2px; background: currentColor;
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+  }
+  header.sticky.menu-open #menuToggleBtn .burger i:nth-child(1) { transform: translateY(5.25px) rotate(45deg); }
+  header.sticky.menu-open #menuToggleBtn .burger i:nth-child(2) { opacity: 0; }
+  header.sticky.menu-open #menuToggleBtn .burger i:nth-child(3) { transform: translateY(-5.25px) rotate(-45deg); }
+</style>
+
+<script>
+(function () {
+  // ---------- 1. Browser tab icon fallback (in case head patch wasn't pasted yet) ----------
+  if (!document.querySelector('link[rel="icon"]')) {
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/svg+xml';
+    link.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M10 46 L25 22 L36 37 L43 27 L54 46 Z' fill='%23ffffff' opacity='0.95'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23fde68a'/%3E%3C/svg%3E";
+    document.head.appendChild(link);
+  }
+
+  // ---------- 2. Minimalistic custom cursor ----------
+  const hasFinePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hasFinePointer && !reduceMotion) {
+    document.documentElement.classList.add('custom-cursor-on');
+    const dot = document.createElement('div'); dot.id = 'minCursorDot';
+    const ring = document.createElement('div'); ring.id = 'minCursorRing';
+    document.body.append(dot, ring);
+
+    let tx = -100, ty = -100, rx = -100, ry = -100, lastT = performance.now();
+    const interactiveSel = 'a, button, input, select, textarea, label, [role="tab"], [role="button"], .hl-pop, .concept-term, .flip-card';
+
+    document.addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY;
+      dot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      document.documentElement.classList.remove('cursor-hidden');
+      const isHover = !!(e.target.closest && e.target.closest(interactiveSel));
+      document.documentElement.classList.toggle('cursor-hover', isHover);
+    }, { passive: true });
+    document.addEventListener('pointerdown', () => document.documentElement.classList.add('cursor-down'));
+    document.addEventListener('pointerup', () => document.documentElement.classList.remove('cursor-down'));
+    document.addEventListener('mouseleave', () => document.documentElement.classList.add('cursor-hidden'));
+
+    function tickCursor(now) {
+      const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+      const k = 1 - Math.exp(-dt * 16);
+      rx += (tx - rx) * k; ry += (ty - ry) * k;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      requestAnimationFrame(tickCursor);
+    }
+    requestAnimationFrame(tickCursor);
+  }
+
+  // ---------- 3. Collapsible Menu Button for Top Bar ----------
+  const header = document.querySelector('header.sticky');
+  const themeBtn = document.getElementById('themeToggle');
+  if (header && themeBtn && !document.getElementById('menuToggleBtn')) {
+    const controlsWrap = document.createElement('div');
+    controlsWrap.className = 'flex items-center gap-2';
+
+    const menuBtn = document.createElement('button');
+    menuBtn.id = 'menuToggleBtn';
+    menuBtn.type = 'button';
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Toggle navigation menu');
+    menuBtn.innerHTML = '<span class="burger"><i></i><i></i><i></i></span><span class="hidden sm:inline">Menu</span>';
+
+    themeBtn.parentNode.insertBefore(controlsWrap, themeBtn);
+    controlsWrap.appendChild(menuBtn);
+    controlsWrap.appendChild(themeBtn);
+
+    function setMenu(open) {
+      header.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    }
+    menuBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setMenu(!header.classList.contains('menu-open'));
+    });
+    // Auto-close after picking a tab
+    header.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setMenu(false));
+    });
+    // Close when clicking outside header
+    document.addEventListener('click', e => {
+      if (header.classList.contains('menu-open') && !header.contains(e.target)) setMenu(false);
+    });
+    // Close on Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setMenu(false);
+    });
+  }
 })();
 </script>
 </body>
